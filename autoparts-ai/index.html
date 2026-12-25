@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoParts AI Demo — Full-Stack E-Commerce &amp; YOLOv8 Vehicle Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="page">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="../index.html" class="brand"><span class="brand-mark">MH</span><span>AutoParts AI Demo</span></a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Portfolio</a></li>
+          <li><a href="../mmrag/index.html">MM-RAG</a></li>
+          <li><a href="../mobilenetv4/index.html">MobileNetV4</a></li>
+          <li><a href="../nyc-lakehouse/index.html">NYC Lakehouse</a></li>
+          <li><a href="../autoparts-ai/index.html" class="active">AutoParts AI</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-btn" type="button">☀</button>
+          <a href="../assets/NguyenMauHung_CV.pdf" target="_blank" class="btn btn-primary btn-sm">Resume PDF</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section class="bento-section">
+        <div class="bento-grid">
+          <div class="bento-card span-12 reveal">
+            <div class="card-inner">
+              <div class="eyebrow">Standalone Demo // Project 04</div>
+              <h1 class="hero-title" style="font-size:clamp(1.7rem, 3vw, 2.4rem);">AutoParts E-Commerce &amp; AI Vehicle Diagnostics</h1>
+              <p class="hero-sub" style="max-width:820px; margin-bottom:14px;">
+                Containerized full-stack PERN + Vision AI platform with <strong>React/Vite, Node.js/Express, PostgreSQL GIN Trigram Indexing, PyTorch YOLOv8, Google Gemini AI, Docker, and GitHub Actions CI/CD</strong>.
+              </p>
+              <div class="pill-row">
+                <span class="pill pill-green">PostgreSQL GIN Trigram</span>
+                <span class="pill pill-accent">PyTorch YOLOv8</span>
+                <span class="pill pill-accent">Gemini Multimodal AI</span>
+                <span class="pill">Docker + GitHub Actions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card span-12 reveal">
+            <div class="card-inner">
+              <div class="eyebrow">Interactive Vision + Catalog Simulator</div>
+              <h2 class="sec-title" style="margin-bottom:12px;">YOLOv8 Detection &rarr; Gemini Diagnostics &rarr; PostgreSQL Match</h2>
+              <div class="chip-group" id="c-chips">
+                <button class="chip active" data-c="0">Scenario 1: Headlamp &amp; Front Bumper</button>
+                <button class="chip" data-c="1">Scenario 2: Side Mirror Housing</button>
+                <button class="chip" data-c="2">Scenario 3: Brake Rotor &amp; Pad Wear</button>
+              </div>
+              <div class="bento-grid">
+                <div class="span-6"><div class="code-panel" id="c-trace"></div></div>
+                <div class="span-6"><div class="mini-vis" style="margin:0;" id="c-parts"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <a href="../nyc-lakehouse/index.html" style="color:var(--text-2); text-decoration:none;">&larr; Prev: NYC Lakehouse</a>
+        <a href="../index.html" style="color:var(--text); text-decoration:none; font-weight:600;">Back to Portfolio Home &rarr;</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../app.js"></script>
+  <script>
+    const sc = [
+      {
+        t: [
+          '<span class="c-accent">[1] PyTorch YOLOv8</span> -> <span class="c-green">headlamp_crack (0.93)</span>, <span class="c-green">front_bumper_dent (0.89)</span>',
+          '<span class="c-accent">[2] Gemini AI</span> -> severity: <span class="c-amber">MODERATE</span>, lighting alignment check required',
+          '<span class="c-accent">[3] PostgreSQL pg_trgm GIN</span> -> matched 2 OEM SKUs in <span class="c-green">4.2ms</span>'
+        ],
+        p: [
+          { sku: "SKU-HL-2024-LED", n: "OEM LED Headlamp Assembly (Right)", m: "96% match" },
+          { sku: "SKU-FB-COVER-09", n: "Front Bumper Cover + Clips", m: "91% match" }
+        ]
+      },
+      {
+        t: [
+          '<span class="c-accent">[1] PyTorch YOLOv8</span> -> <span class="c-green">mirror_housing_broken (0.95)</span>',
+          '<span class="c-accent">[2] Gemini AI</span> -> severity: <span class="c-amber">LOW-MODERATE</span>, glass intact',
+          '<span class="c-accent">[3] PostgreSQL pg_trgm GIN</span> -> matched 2 assemblies in <span class="c-green">3.8ms</span>'
+        ],
+        p: [
+          { sku: "SKU-SM-PWR-L", n: "Power-Folding Side Mirror Assembly (Left)", m: "98% match" },
+          { sku: "SKU-SM-CAP-02", n: "Side Mirror Outer Housing Cap", m: "89% match" }
+        ]
+      },
+      {
+        t: [
+          '<span class="c-accent">[1] PyTorch YOLOv8</span> -> <span class="c-green">brake_rotor_scoring (0.91)</span>, <span class="c-green">thin_brake_pad (0.88)</span>',
+          '<span class="c-accent">[2] Gemini AI</span> -> severity: <span class="c-amber">HIGH</span>, immediate replacement recommended',
+          '<span class="c-accent">[3] PostgreSQL pg_trgm GIN</span> -> matched 2 brake SKUs in <span class="c-green">3.5ms</span>'
+        ],
+        p: [
+          { sku: "SKU-BRK-CERAMIC-F", n: "Front Ceramic Brake Pad Set", m: "97% match" },
+          { sku: "SKU-ROT-VENT-300", n: "Ventilated Disc Brake Rotor (Pair)", m: "94% match" }
+        ]
+      }
+    ];
+    function show(i) {
+      const s = sc[i];
+      document.getElementById("c-trace").innerHTML = s.t.map(l => `<div>${l}</div>`).join("");
+      document.getElementById("c-parts").innerHTML = `<div class="eyebrow" style="color:var(--emerald);">Matched Catalog Parts</div>` + s.p.map(p => `<div style="padding:10px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px;"><div style="display:flex; justify-content:space-between; gap:8px;"><strong>${p.n}</strong><span class="pill pill-green">${p.m}</span></div><div style="color:var(--text-3); font-size:0.74rem; margin-top:3px;">${p.sku}</div></div>`).join("");
+    }
+    document.querySelectorAll("#c-chips .chip").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#c-chips .chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      show(parseInt(b.dataset.c, 10));
+    }));
+    show(0);
+  </script>
+</body>
+</html>
